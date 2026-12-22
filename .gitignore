@@ -6,6 +6,7 @@ webpack.callback.js
 .php-cs-fixer.cache
 .php-cs-fixer.php
 coverage
+storybook-static
 .env
 .semantic-code-mcp/
 

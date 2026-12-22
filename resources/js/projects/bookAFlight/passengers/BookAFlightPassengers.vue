@@ -124,6 +124,15 @@ export default {
       return rows;
     },
   },
+  created() {
+    const existing = this.source.passengers;
+    if (!Array.isArray(existing) || existing.length !== this.passengerCount) {
+      this.$emit('input', {
+        ...this.source,
+        passengers: this.passengers,
+      });
+    }
+  },
   methods: {
     updateContactEmail(val) {
       this.$emit('input', {

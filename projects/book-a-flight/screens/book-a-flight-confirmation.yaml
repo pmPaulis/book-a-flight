@@ -3,14 +3,20 @@ description: Display the issued booking reference, itinerary, passengers, and pa
 type: DISPLAY
 config:
   - name: Booking Confirmation
+    order: 1
     items:
-      - component: VueComponentRenderTemplate
+      - label: Vue component Editor
+        component: VueComponentRenderTemplate
+        editor-component: VueComponentEditor
+        editor-control: VueComponentRenderTemplate
         config:
-          name: bookAFlightConfirmation
-          label: Booking Confirmation
+          icon: fas fa-pencil-ruler
+          interactive: true
+          componentName: BookAFlightConfirmation
           contentVue: '<BookAFlightConfirmation :value="data" />'
-          handlerVue: |
-            return {};
+          handlerVue: 'return {};'
+          renderVarHtml: null
+          ignoreMustache: true
           components:
             - name: BookAFlightConfirmation
               key: '@/projects/bookAFlight/confirmation/BookAFlightConfirmation.vue'

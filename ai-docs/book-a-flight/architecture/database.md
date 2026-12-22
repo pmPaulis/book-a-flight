@@ -6,7 +6,7 @@ Flight inventory is stored in a ProcessMaker Collection (`Book a Flight Inventor
 
 - **Schema screen:** `projects/book-a-flight/screens/book-a-flight-inventory-record.yaml` (`book-a-flight-inventory-record`)
 - **Seed data:** `projects/book-a-flight/collections/flights-inventory.json`
-- **Deployed collection_id:** _(local only — not yet deployed)_
+- **Deployed collection_id:** `36`
 
 ### Record fields
 

@@ -165,32 +165,39 @@ export default {
     };
   },
   computed: {
+    source() {
+      return this.value && typeof this.value === 'object' ? this.value : {};
+    },
     localForm() {
-      const src = this.value && typeof this.value === 'object' ? this.value : {};
       return {
-        origin: src.origin || 'JFK',
-        destination: src.destination || 'LAX',
-        departureDate: src.departureDate || '2026-12-28',
-        cabinClass: src.cabinClass || 'economy',
-        passengerCount: Number(src.passengerCount) || 1,
-        searchAttempted: Boolean(src.searchAttempted),
-        hasResults: src.hasResults !== false,
+        origin: this.source.origin || 'JFK',
+        destination: this.source.destination || 'LAX',
+        departureDate: this.source.departureDate || '2026-12-28',
+        cabinClass: this.source.cabinClass || 'economy',
+        passengerCount: Number(this.source.passengerCount) || 1,
       };
     },
     showNoResultsAlert() {
-      return this.localForm.searchAttempted && !this.localForm.hasResults;
+      return Boolean(this.source.searchAttempted) && this.source.hasResults === false;
     },
     sameAirportError() {
-      return this.localForm.origin && this.localForm.origin === this.localForm.destination;
+      return this.localForm.origin === this.localForm.destination;
     },
+  },
+  created() {
+    const missingDefaults = Object.keys(this.localForm)
+      .some((field) => this.source[field] === undefined || this.source[field] === '');
+    if (missingDefaults) {
+      this.$emit('input', { ...this.source, ...this.localForm });
+    }
   },
   methods: {
     updateField(field, val) {
-      const next = {
+      this.$emit('input', {
+        ...this.source,
         ...this.localForm,
         [field]: val,
-      };
-      this.$emit('input', next);
+      });
     },
   },
 };

@@ -3,34 +3,36 @@ description: Search one-way flights by route, departure date, cabin class, and p
 type: FORM
 config:
   - name: Search Flights
+    order: 1
     items:
-      - component: VueComponentRenderTemplate
+      - label: Vue component Editor
+        component: VueComponentRenderTemplate
+        editor-component: VueComponentEditor
+        editor-control: VueComponentRenderTemplate
         config:
-          name: bookAFlightSearch
-          label: Search Flights
-          contentVue: '<BookAFlightSearch :value="data" @input="onUpdate" />'
-          handlerVue: |
-            return {
-              methods: {
-                onUpdate(next) {
-                  if (!this.data || typeof this.data !== 'object') return;
-                  Object.keys(next).forEach((key) => {
-                    this.$set(this.data, key, next[key]);
-                  });
-                },
-              },
-            };
+          icon: fas fa-pencil-ruler
+          interactive: true
+          componentName: BookAFlightSearch
+          contentVue: '<BookAFlightSearch v-model="data" />'
+          handlerVue: 'return {};'
           components:
             - name: BookAFlightSearch
               key: '@/projects/bookAFlight/search/BookAFlightSearch.vue'
+          renderVarHtml: null
+          ignoreMustache: true
         inspector: []
         uuid: 11111111-1111-4111-8111-111111111101
-      - component: FormButton
+      - label: Submit Button
+        component: FormButton
+        editor-component: FormButton
+        editor-control: FormSubmit
         config:
+          icon: fas fa-share-square
           label: Search Flights
           variant: primary
           event: submit
-          name: null
+          name: 'null'
+          defaultSubmit: true
         inspector: []
         uuid: 11111111-1111-4111-8111-111111111102
 computed: []

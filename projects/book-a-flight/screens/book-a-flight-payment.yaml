@@ -3,32 +3,36 @@ description: Review itemized flight pricing and confirm simulated card payment.
 type: FORM
 config:
   - name: Payment
+    order: 1
     items:
-      - component: VueComponentRenderTemplate
+      - label: Vue component Editor
+        component: VueComponentRenderTemplate
+        editor-component: VueComponentEditor
+        editor-control: VueComponentRenderTemplate
         config:
-          name: bookAFlightPayment
-          label: Payment
-          contentVue: '<BookAFlightPayment :value="data" @input="onUpdate" />'
-          handlerVue: |
-            return {
-              methods: {
-                onUpdate(next) {
-                  if (!this.data || typeof this.data !== 'object') return;
-                  this.$set(this.data, 'payment', next.payment);
-                },
-              },
-            };
+          icon: fas fa-pencil-ruler
+          interactive: true
+          componentName: BookAFlightPayment
+          contentVue: '<BookAFlightPayment v-model="data" />'
+          handlerVue: 'return {};'
           components:
             - name: BookAFlightPayment
               key: '@/projects/bookAFlight/payment/BookAFlightPayment.vue'
+          renderVarHtml: null
+          ignoreMustache: true
         inspector: []
         uuid: 44444444-4444-4444-8444-444444444401
-      - component: FormButton
+      - label: Submit Button
+        component: FormButton
+        editor-component: FormButton
+        editor-control: FormSubmit
         config:
+          icon: fas fa-share-square
           label: Confirm & Issue Booking
           variant: success
           event: submit
-          name: null
+          name: 'null'
+          defaultSubmit: true
         inspector: []
         uuid: 44444444-4444-4444-8444-444444444402
 computed: []
