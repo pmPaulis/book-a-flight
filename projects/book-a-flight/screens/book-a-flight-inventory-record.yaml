@@ -1,0 +1,98 @@
+title: book-a-flight-inventory-record
+description: Collection record schema for the Book a Flight Inventory collection.
+type: FORM
+config:
+  - name: Flight Inventory Record
+    items:
+      - component: FormInput
+        config:
+          name: flightNumber
+          label: Flight Number
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666601
+      - component: FormInput
+        config:
+          name: airline
+          label: Airline
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666602
+      - component: FormInput
+        config:
+          name: origin
+          label: Origin (IATA)
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666603
+      - component: FormInput
+        config:
+          name: destination
+          label: Destination (IATA)
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666604
+      - component: FormInput
+        config:
+          name: departureDate
+          label: Departure Date
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666605
+      - component: FormInput
+        config:
+          name: departureTime
+          label: Departure Time
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666606
+      - component: FormInput
+        config:
+          name: arrivalTime
+          label: Arrival Time
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666607
+      - component: FormInput
+        config:
+          name: durationMinutes
+          label: Duration (Minutes)
+          type: number
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666608
+      - component: FormInput
+        config:
+          name: cabinClass
+          label: Cabin Class
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666609
+      - component: FormInput
+        config:
+          name: baseFare
+          label: Base Fare
+          type: number
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666610
+      - component: FormInput
+        config:
+          name: seatsAvailable
+          label: Seats Available
+          type: number
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666611
+      - component: FormInput
+        config:
+          name: currency
+          label: Currency
+          type: text
+        inspector: []
+        uuid: 66666666-6666-4666-8666-666666666612
+computed: []
+watchers: []
+custom_css: ''
+preview_presets:
+  - title: Empty Record
+    data: '{}'
+  - title: Sample Flight (PM-101)
+    data: '{"flightNumber":"PM-101","airline":"ProcessAir","origin":"JFK","destination":"LAX","departureDate":"2026-12-28","departureTime":"08:30","arrivalTime":"11:45","durationMinutes":375,"cabinClass":"economy","baseFare":249,"seatsAvailable":14,"currency":"USD"}'

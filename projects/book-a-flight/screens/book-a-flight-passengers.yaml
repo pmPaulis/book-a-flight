@@ -1,0 +1,42 @@
+title: book-a-flight-passengers
+description: Capture full name, ID/passport number, and email for each traveler.
+type: FORM
+config:
+  - name: Passenger Details
+    items:
+      - component: VueComponentRenderTemplate
+        config:
+          name: bookAFlightPassengers
+          label: Passenger Details
+          contentVue: '<BookAFlightPassengers :value="data" @input="onUpdate" />'
+          handlerVue: |
+            return {
+              methods: {
+                onUpdate(next) {
+                  if (!this.data || typeof this.data !== 'object') return;
+                  this.$set(this.data, 'contactEmail', next.contactEmail);
+                  this.$set(this.data, 'passengers', next.passengers);
+                },
+              },
+            };
+          components:
+            - name: BookAFlightPassengers
+              key: '@/projects/bookAFlight/passengers/BookAFlightPassengers.vue'
+        inspector: []
+        uuid: 33333333-3333-4333-8333-333333333301
+      - component: FormButton
+        config:
+          label: Calculate Price & Continue
+          variant: primary
+          event: submit
+          name: null
+        inspector: []
+        uuid: 33333333-3333-4333-8333-333333333302
+computed: []
+watchers: []
+custom_css: ''
+preview_presets:
+  - title: Single Traveler (Empty)
+    data: '{"passengerCount":1}'
+  - title: Happy Path (Two Travelers)
+    data: '{"passengerCount":2,"contactEmail":"claudia@example.com","passengers":[{"fullName":"Claudia Iriarte","documentNumber":"P98765432","email":"claudia@example.com"},{"fullName":"Alex Rivera","documentNumber":"P12345678","email":"alex@example.com"}]}'

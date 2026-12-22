@@ -1,0 +1,45 @@
+title: book-a-flight-search
+description: Search one-way flights by route, departure date, cabin class, and passenger count.
+type: FORM
+config:
+  - name: Search Flights
+    items:
+      - component: VueComponentRenderTemplate
+        config:
+          name: bookAFlightSearch
+          label: Search Flights
+          contentVue: '<BookAFlightSearch :value="data" @input="onUpdate" />'
+          handlerVue: |
+            return {
+              methods: {
+                onUpdate(next) {
+                  if (!this.data || typeof this.data !== 'object') return;
+                  Object.keys(next).forEach((key) => {
+                    this.$set(this.data, key, next[key]);
+                  });
+                },
+              },
+            };
+          components:
+            - name: BookAFlightSearch
+              key: '@/projects/bookAFlight/search/BookAFlightSearch.vue'
+        inspector: []
+        uuid: 11111111-1111-4111-8111-111111111101
+      - component: FormButton
+        config:
+          label: Search Flights
+          variant: primary
+          event: submit
+          name: null
+        inspector: []
+        uuid: 11111111-1111-4111-8111-111111111102
+computed: []
+watchers: []
+custom_css: ''
+preview_presets:
+  - title: Empty / Start
+    data: '{}'
+  - title: Happy Path (JFK to LAX, 2 Passengers)
+    data: '{"origin":"JFK","destination":"LAX","departureDate":"2026-12-28","cabinClass":"economy","passengerCount":2}'
+  - title: No Results Retry Alert
+    data: '{"origin":"MIA","destination":"LHR","departureDate":"2026-12-28","cabinClass":"first","passengerCount":2,"searchAttempted":true,"hasResults":false}'

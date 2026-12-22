@@ -1,0 +1,41 @@
+title: book-a-flight-payment
+description: Review itemized flight pricing and confirm simulated card payment.
+type: FORM
+config:
+  - name: Payment
+    items:
+      - component: VueComponentRenderTemplate
+        config:
+          name: bookAFlightPayment
+          label: Payment
+          contentVue: '<BookAFlightPayment :value="data" @input="onUpdate" />'
+          handlerVue: |
+            return {
+              methods: {
+                onUpdate(next) {
+                  if (!this.data || typeof this.data !== 'object') return;
+                  this.$set(this.data, 'payment', next.payment);
+                },
+              },
+            };
+          components:
+            - name: BookAFlightPayment
+              key: '@/projects/bookAFlight/payment/BookAFlightPayment.vue'
+        inspector: []
+        uuid: 44444444-4444-4444-8444-444444444401
+      - component: FormButton
+        config:
+          label: Confirm & Issue Booking
+          variant: success
+          event: submit
+          name: null
+        inspector: []
+        uuid: 44444444-4444-4444-8444-444444444402
+computed: []
+watchers: []
+custom_css: ''
+preview_presets:
+  - title: Empty Payment
+    data: '{}'
+  - title: Happy Path (2 Passengers Ready to Pay)
+    data: '{"selectedFlight":{"flightNumber":"PM-101","airline":"ProcessAir","origin":"JFK","destination":"LAX","departureDate":"2026-12-28","departureTime":"08:30","arrivalTime":"11:45"},"pricing":{"baseFarePerPassenger":249,"passengerCount":2,"subtotal":498,"taxes":59.76,"serviceFee":30,"total":587.76,"currency":"USD"},"payment":{"cardholderName":"Claudia Iriarte","cardLast4":"4242","expiry":"12/28","confirmed":true}}'

@@ -1,0 +1,42 @@
+title: book-a-flight-select
+description: Choose one matching one-way flight from the search results.
+type: FORM
+config:
+  - name: Select Flight
+    items:
+      - component: VueComponentRenderTemplate
+        config:
+          name: bookAFlightSelect
+          label: Select Flight
+          contentVue: '<BookAFlightSelect :value="data" @input="onUpdate" />'
+          handlerVue: |
+            return {
+              methods: {
+                onUpdate(next) {
+                  if (!this.data || typeof this.data !== 'object') return;
+                  this.$set(this.data, 'selectedFlightId', next.selectedFlightId);
+                  this.$set(this.data, 'selectedFlight', next.selectedFlight);
+                },
+              },
+            };
+          components:
+            - name: BookAFlightSelect
+              key: '@/projects/bookAFlight/select/BookAFlightSelect.vue'
+        inspector: []
+        uuid: 22222222-2222-4222-8222-222222222201
+      - component: FormButton
+        config:
+          label: Continue to Passenger Details
+          variant: primary
+          event: submit
+          name: null
+        inspector: []
+        uuid: 22222222-2222-4222-8222-222222222202
+computed: []
+watchers: []
+custom_css: ''
+preview_presets:
+  - title: Empty Results
+    data: '{"origin":"JFK","destination":"LAX","departureDate":"2026-12-28","searchResults":[]}'
+  - title: Happy Path (Two Matching Flights)
+    data: '{"origin":"JFK","destination":"LAX","departureDate":"2026-12-28","selectedFlightId":"PM-101","searchResults":[{"flightNumber":"PM-101","airline":"ProcessAir","origin":"JFK","destination":"LAX","departureDate":"2026-12-28","departureTime":"08:30","arrivalTime":"11:45","durationMinutes":375,"cabinClass":"economy","baseFare":249,"seatsAvailable":14,"currency":"USD"},{"flightNumber":"PM-102","airline":"ProcessAir","origin":"JFK","destination":"LAX","departureDate":"2026-12-28","departureTime":"13:15","arrivalTime":"16:35","durationMinutes":380,"cabinClass":"economy","baseFare":279,"seatsAvailable":9,"currency":"USD"}]}'

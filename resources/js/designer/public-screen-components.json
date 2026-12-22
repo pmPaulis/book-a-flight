@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "name": "BookAFlightSearch",
+    "key": "@/projects/bookAFlight/search/BookAFlightSearch.vue"
+  },
+  {
+    "name": "BookAFlightSelect",
+    "key": "@/projects/bookAFlight/select/BookAFlightSelect.vue"
+  },
+  {
+    "name": "BookAFlightPassengers",
+    "key": "@/projects/bookAFlight/passengers/BookAFlightPassengers.vue"
+  },
+  {
+    "name": "BookAFlightPayment",
+    "key": "@/projects/bookAFlight/payment/BookAFlightPayment.vue"
+  },
+  {
+    "name": "BookAFlightConfirmation",
+    "key": "@/projects/bookAFlight/confirmation/BookAFlightConfirmation.vue"
+  }
+]

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:pm="http://processmaker.com/BPMN/2.0/Schema.xsd"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_BookAFlight"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_BookAFlight" name="Book a Flight" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Start Booking">
+      <bpmn:outgoing>Flow_Start_Search</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:userTask id="Task_SearchFlights"
+                   name="Search Flights"
+                   pm:assignment="requester"
+                   pm:screenRef="${screen:book-a-flight-search}">
+      <bpmn:incoming>Flow_Start_Search</bpmn:incoming>
+      <bpmn:incoming>Flow_NoFlights_Retry</bpmn:incoming>
+      <bpmn:outgoing>Flow_Search_Find</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:scriptTask id="Task_FindFlights"
+                     name="Find Matching Flights"
+                     pm:scriptRef="${script:book-a-flight-search-flights}">
+      <bpmn:incoming>Flow_Search_Find</bpmn:incoming>
+      <bpmn:outgoing>Flow_Find_Gateway</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:exclusiveGateway id="Gateway_FlightsFound"
+                           name="Flights Found?"
+                           default="Flow_NoFlights_Retry">
+      <bpmn:incoming>Flow_Find_Gateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_FlightsFound_Select</bpmn:outgoing>
+      <bpmn:outgoing>Flow_NoFlights_Retry</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="Task_SelectFlight"
+                   name="Select Flight"
+                   pm:assignment="requester"
+                   pm:screenRef="${screen:book-a-flight-select}">
+      <bpmn:incoming>Flow_FlightsFound_Select</bpmn:incoming>
+      <bpmn:outgoing>Flow_Select_Passengers</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="Task_PassengerDetails"
+                   name="Enter Passenger Details"
+                   pm:assignment="requester"
+                   pm:screenRef="${screen:book-a-flight-passengers}">
+      <bpmn:incoming>Flow_Select_Passengers</bpmn:incoming>
+      <bpmn:outgoing>Flow_Passengers_Price</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:scriptTask id="Task_CalculatePrice"
+                     name="Calculate Price"
+                     pm:scriptRef="${script:book-a-flight-calculate-price}">
+      <bpmn:incoming>Flow_Passengers_Price</bpmn:incoming>
+      <bpmn:outgoing>Flow_Price_Payment</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:userTask id="Task_ConfirmPayment"
+                   name="Confirm Payment"
+                   pm:assignment="requester"
+                   pm:screenRef="${screen:book-a-flight-payment}">
+      <bpmn:incoming>Flow_Price_Payment</bpmn:incoming>
+      <bpmn:outgoing>Flow_Payment_Issue</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:scriptTask id="Task_IssueBooking"
+                     name="Issue Booking Reference"
+                     pm:scriptRef="${script:book-a-flight-issue-booking}">
+      <bpmn:incoming>Flow_Payment_Issue</bpmn:incoming>
+      <bpmn:outgoing>Flow_Issue_Confirmation</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:userTask id="Task_Confirmation"
+                   name="Booking Confirmation"
+                   pm:assignment="requester"
+                   pm:screenRef="${screen:book-a-flight-confirmation}">
+      <bpmn:incoming>Flow_Issue_Confirmation</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirmation_End</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:endEvent id="EndEvent_1" name="Booking Complete">
+      <bpmn:incoming>Flow_Confirmation_End</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_Start_Search" sourceRef="StartEvent_1" targetRef="Task_SearchFlights" />
+    <bpmn:sequenceFlow id="Flow_Search_Find" sourceRef="Task_SearchFlights" targetRef="Task_FindFlights" />
+    <bpmn:sequenceFlow id="Flow_Find_Gateway" sourceRef="Task_FindFlights" targetRef="Gateway_FlightsFound" />
+    <bpmn:sequenceFlow id="Flow_FlightsFound_Select" name="Yes" sourceRef="Gateway_FlightsFound" targetRef="Task_SelectFlight">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">hasResults == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_NoFlights_Retry" name="No" sourceRef="Gateway_FlightsFound" targetRef="Task_SearchFlights" />
+    <bpmn:sequenceFlow id="Flow_Select_Passengers" sourceRef="Task_SelectFlight" targetRef="Task_PassengerDetails" />
+    <bpmn:sequenceFlow id="Flow_Passengers_Price" sourceRef="Task_PassengerDetails" targetRef="Task_CalculatePrice" />
+    <bpmn:sequenceFlow id="Flow_Price_Payment" sourceRef="Task_CalculatePrice" targetRef="Task_ConfirmPayment" />
+    <bpmn:sequenceFlow id="Flow_Payment_Issue" sourceRef="Task_ConfirmPayment" targetRef="Task_IssueBooking" />
+    <bpmn:sequenceFlow id="Flow_Issue_Confirmation" sourceRef="Task_IssueBooking" targetRef="Task_Confirmation" />
+    <bpmn:sequenceFlow id="Flow_Confirmation_End" sourceRef="Task_Confirmation" targetRef="EndEvent_1" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_BookAFlight">
+    <bpmndi:BPMNPlane id="BPMNPlane_BookAFlight" bpmnElement="Process_BookAFlight">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="120" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SearchFlights_di" bpmnElement="Task_SearchFlights">
+        <dc:Bounds x="210" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FindFlights_di" bpmnElement="Task_FindFlights">
+        <dc:Bounds x="380" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_FlightsFound_di" bpmnElement="Gateway_FlightsFound" isMarkerVisible="true">
+        <dc:Bounds x="550" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SelectFlight_di" bpmnElement="Task_SelectFlight">
+        <dc:Bounds x="660" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PassengerDetails_di" bpmnElement="Task_PassengerDetails">
+        <dc:Bounds x="830" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CalculatePrice_di" bpmnElement="Task_CalculatePrice">
+        <dc:Bounds x="1000" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmPayment_di" bpmnElement="Task_ConfirmPayment">
+        <dc:Bounds x="1170" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_IssueBooking_di" bpmnElement="Task_IssueBooking">
+        <dc:Bounds x="1340" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Confirmation_di" bpmnElement="Task_Confirmation">
+        <dc:Bounds x="1510" y="160" width="116" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="1680" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_Start_Search_di" bpmnElement="Flow_Start_Search">
+        <di:waypoint x="156" y="200" />
+        <di:waypoint x="210" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Search_Find_di" bpmnElement="Flow_Search_Find">
+        <di:waypoint x="326" y="200" />
+        <di:waypoint x="380" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Find_Gateway_di" bpmnElement="Flow_Find_Gateway">
+        <di:waypoint x="496" y="200" />
+        <di:waypoint x="550" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FlightsFound_Select_di" bpmnElement="Flow_FlightsFound_Select">
+        <di:waypoint x="600" y="200" />
+        <di:waypoint x="660" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_NoFlights_Retry_di" bpmnElement="Flow_NoFlights_Retry">
+        <di:waypoint x="575" y="175" />
+        <di:waypoint x="575" y="100" />
+        <di:waypoint x="268" y="100" />
+        <di:waypoint x="268" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Select_Passengers_di" bpmnElement="Flow_Select_Passengers">
+        <di:waypoint x="776" y="200" />
+        <di:waypoint x="830" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Passengers_Price_di" bpmnElement="Flow_Passengers_Price">
+        <di:waypoint x="946" y="200" />
+        <di:waypoint x="1000" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Price_Payment_di" bpmnElement="Flow_Price_Payment">
+        <di:waypoint x="1116" y="200" />
+        <di:waypoint x="1170" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Payment_Issue_di" bpmnElement="Flow_Payment_Issue">
+        <di:waypoint x="1286" y="200" />
+        <di:waypoint x="1340" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Issue_Confirmation_di" bpmnElement="Flow_Issue_Confirmation">
+        <di:waypoint x="1456" y="200" />
+        <di:waypoint x="1510" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confirmation_End_di" bpmnElement="Flow_Confirmation_End">
+        <di:waypoint x="1626" y="200" />
+        <di:waypoint x="1680" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
