@@ -1,0 +1,10 @@
+{
+  "name": "Employee Onboarding - Happy Path Updated",
+  "description": "Updated valid onboarding inputs",
+  "request_data": {
+    "employee_name": "Jane Smith",
+    "salary": 5000,
+    "department": "Engineering",
+    "start_date": "2026-12-15"
+  }
+}

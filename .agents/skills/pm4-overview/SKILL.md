@@ -25,6 +25,8 @@ ProcessMaker 4 solutions are built from **assets** linked together. Load this sk
 | Data connector | `pm4-data-connector` | Implemented | REST Data Connector, auth, node mapping |
 | PM Block | `pm4-pm-block` | Implemented | Reusable subprocess package |
 | Flow Genie | `pm4-flow-genie` | Implemented | AI agent step in a process |
+| Translations | `pm4-translations` | Implemented | Installed languages; screen/process/dashboard/menu/platform strings |
+| Files Manager | `pm4-files-manager` | Implemented | Request files, folders, public files, shareables, starred files (`package-files`) |
 | Send Email | `pm4-send-email` | Implemented | Send Email connector, recipients, EMAIL screen body |
 | Actions by Email | `pm4-action-by-email` | Implemented | Call activity, response options, email reply, Form Task toggle |
 | PDF Generator | `pm4-pdf-generator` | Implemented | Render a screen to a PDF file |
@@ -39,6 +41,7 @@ ProcessMaker 4 solutions are built from **assets** linked together. Load this sk
 | Collection | `pm4-collection` | Implemented | Persistent reusable data |
 | Process health review | `pm4-process-health` | Implemented | Audit existing process; optimization report |
 | Process refactor / optimize | `pm4-process-refactor` | Implemented | Delivery mode (A / B / new), proposal diagram, implement with data parity |
+| Process test scenarios | `pm4-process-test-scenarios` | Implemented | `package-testing` scenarios: `request_data` on Test Run / Scenarios |
 | Environment variable | `pm4-environment-variable` | Planned | Secrets and config |
 | PM3 → PM4 migration | `pm3-pm4-migration` | Implemented | Scope, checklist, PM3 asset mapping (cross-cutting) |
 | PM3 → PM4 triggers | `pm3-pm4-triggers` | Implemented | After pm-analyze: map webbots/hooks to script/watcher/assignment/email |

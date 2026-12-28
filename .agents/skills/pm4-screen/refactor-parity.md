@@ -91,7 +91,7 @@ Record **skipped** process and screen ids (title + reason) in the handoff. If ev
 
 ## Why computed and watchers do not run on a Vue-only screen
 
-Screen Builder wires `computed` and `watchers` from variables parsed out of native controls (for example a `FormButton` named `search`). On a screen whose only control is core `VueRenderPreview` (or legacy `VueComponentRenderTemplate`), those names are not in the variable list, and the watcher loader drops any watcher whose `watching` key is missing. Copying the original `computed` and `watchers` arrays onto the new screen therefore does **nothing**.
+Screen Builder wires `computed` and `watchers` from variables parsed out of native controls (for example a `FormButton` named `search`). On a screen whose only control is core `VueRenderPreview` (or an existing `VueComponentRenderTemplate`), those names are not in the variable list, and the watcher loader drops any watcher whose `watching` key is missing. Copying the original `computed` and `watchers` arrays onto the new screen therefore does **nothing**.
 
 **Do not** rely on SB `computed` / `watchers` JSON for Vue-only refactors. Reimplement them inside the Vue SFC (and put CSS in the SFC). Send `computed: []` and `watchers: []` (never `null`).
 
@@ -197,7 +197,7 @@ Traditional screens often teach the user **how to fill a field** with images and
 ## Nested screens become shared components
 
 1. Record every nested-screen id and which parents use it.
-2. Recreate each nested screen as a **dedicated shared Vue component**. Register it globally for the core control, or as its own catalog row in the [generated package](vue-component-editor.md#generated-package-components-where-sfcs-live) (`{camelSlug}/shared/` when 2+ screens of the project use it).
+2. Recreate each nested screen as a **dedicated shared Vue component**. Add it as its own catalog row and register it globally in the [generated package](vue-component-editor.md#how-a-component-becomes-available) (`{camelSlug}/shared/` when 2+ screens of the project use it).
 3. Every parent that nested the same id mounts or imports that **one** component. Do not copy the UI into each parent.
 4. Bind it to the same request-data paths the nested screen used. Its calcs and watchers move into the shared component (or a helper it calls).
 5. If the nested screen is also a standalone task screen, publish that screen as a thin mount of the **same** component.
@@ -235,7 +235,7 @@ Trigger hygiene:
 
 The new screen keeps the original `type` (FORM or DISPLAY) unless the user changes the task type, and carries:
 
-1. A thin core `VueRenderPreview` mount, or a consistent `VueComponentRenderTemplate` mount from the generated package ([vue-component-editor.md](vue-component-editor.md)).
+1. A thin `VueRenderPreview` mount ([vue-component-editor.md](vue-component-editor.md)).
 2. `computed: []`.
 3. `watchers: []`.
 4. Form styles in the Vue SFC (not a port of the old screen `custom_css` unless the user asked for traditional).

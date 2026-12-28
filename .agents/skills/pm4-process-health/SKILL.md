@@ -3,8 +3,9 @@ name: pm4-process-health
 description: >-
   Reviews an existing ProcessMaker 4 process and linked assets for performance,
   maintainability, UX, security, technical debt, and simplification. Use when
-  the user asks for a health check, optimization review, process audit, or
-  structured findings on BPMN, screens, scripts, connectors, decision tables,
+  the user asks for a health check, read-only optimization review, process audit, or
+  structured findings or read-only optimization advice on BPMN, screens, scripts task, 
+  connectors, decision tables,
   PM Blocks, variables, or process configuration. Do not use to create or edit
   assets (use the asset skill), plan a new solution (pm4-overview), run a full
   refactor with delivery-mode choice and implementation (pm4-process-refactor), or
@@ -17,7 +18,7 @@ Read-only review of an **existing** process and its linked assets. Produce a str
 
 References: [checklist.md](checklist.md) (checks by asset), [best-practices.md](best-practices.md) (official source map), [report-template.md](report-template.md) (output format), [lookup.md](lookup.md) (API to gather assets).
 
-Apply rules from linked asset skills when judging findings: `pm4-process`, `pm4-screen`, `pm4-script`, `pm4-data-connector`, `pm4-decision-table`, `pm4-pm-block`, `pm4-sub-process`, `pm4-expressions`, `pm-user-task`, `pm4-signal`, `pm4-flow-genie`, `pm4-send-email`, `pm4-action-by-email`, `pm4-collection`.
+Apply rules from linked asset skills when judging findings: `pm4-process`, `pm4-screen`, `pm4-script`, `pm4-data-connector`, `pm4-decision-table`, `pm4-pm-block`, `pm4-sub-process`, `pm4-expressions`, `pm-user-task`, `pm4-signal`, `pm4-flow-genie`, `pm4-translations`, `pm4-send-email`, `pm4-action-by-email`, `pm4-collection`.
 
 ## Not this skill
 

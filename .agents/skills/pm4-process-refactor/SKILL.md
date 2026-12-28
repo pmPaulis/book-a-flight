@@ -5,8 +5,8 @@ description: >-
   delivery-mode choice (update in place, new process, or Alternative B), full
   asset review, target-state diagram with rationale, data-model parity checks,
   then coordinated BPMN and screen/script edits. Use when the user asks to
-  refactor, optimize, modernize, or restructure a process (not a read-only
-  health audit — pm4-process-health). Pairs with pm4-screen for Vue refactors.
+  refactor, optimize, modernize, or restructure a process and implement it (read-only
+  reviews or recommendations: pm4-process-health). Pairs with pm4-screen for Vue refactors.
 ---
 
 # PM4 process refactor and optimization

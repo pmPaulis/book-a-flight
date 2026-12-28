@@ -1,0 +1,12 @@
+{
+  "process_id": 417,
+  "name": "Employee Onboarding - Happy Path",
+  "description": "Valid employee onboarding data",
+  "creation_type": "manual_data",
+  "request_data": {
+    "employee_name": "John Smith",
+    "salary": 5000,
+    "department": "Engineering",
+    "start_date": "2026-12-15"
+  }
+}

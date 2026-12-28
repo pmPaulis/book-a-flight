@@ -81,7 +81,7 @@ Send only `{id, title}` entries copied from dashboard responses. An empty array 
 | `DASHBOARD` | One custom dashboard | `option` = dashboard id, `home_page` = returned dashboard URL |
 | `URL` | Redirect | `option: null`, `home_page` = requested URL |
 
-Top menus (`TOP-MENU`), Analytics (`ANALYTICS`), and group visibility are separate Dynamic UI features and are outside this skill.
+Top menus (`TOP-MENU`) use the same `home-page` endpoint with `type: TOP-MENU` and `option` = menu id — full API, one-row-per-assignable rules, and `DELETE` with `type=TOP-MENU`: [pm4-menu](../pm4-menu/SKILL.md). PM3 plugin menu inventory and mapping: [pm3-pm4-menus](../pm3-pm4-menus/SKILL.md). Analytics (`ANALYTICS`) and group visibility are separate and outside this skill.
 
 ## Resolution and precedence
 

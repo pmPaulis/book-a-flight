@@ -146,4 +146,4 @@ On process import, core (`ProcessExporter::importScreens`) rewrites `pm:screenRe
 | `package-savedsearch`, `package-actions-by-email` | `EMAIL` type when missing |
 | `package-data-sources` | Data source watchers and their export |
 | `package-files`, `package-photo-video`, `package-pm-blocks`, `package-ai`, `package-vocabularies`, `package-versions`, `package-collections`, `package-webentry` | Controls or builder behavior; see [controls.md](controls.md) |
-| Package generated from `package-skeleton` | Optional Vue component Editor (`VueComponentRenderTemplate`); core `VueRenderPreview` does not require it |
+| Package generated from `package-skeleton` | Vue components mounted by `VueRenderPreview` (registered globally); `VueComponentRenderTemplate` renderer for screens saved with it |

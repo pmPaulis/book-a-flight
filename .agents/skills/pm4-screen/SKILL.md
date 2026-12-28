@@ -83,11 +83,11 @@ If `.agents/pm-project.json` has `designer_project_id` and no prompt sets `PM_DE
 
 | `project_type` / profile | Screens |
 | --- | --- |
-| `pm4-classic-project` / `pm4-classic` / `migration-classic` | **Standard Screen Builder controls only.** Do **not** use `VueComponentRenderTemplate`, do not create package SFCs, do not run `npm run prod` or publish a plugin, and do not treat `prefer_vue_component_editor` as a failure. |
+| `pm4-classic-project` / `pm4-classic` / `migration-classic` | **Standard Screen Builder controls only.** Do **not** use `VueRenderPreview` or `VueComponentRenderTemplate`, do not create package SFCs, do not run `npm run prod` or publish a plugin, and do not treat `prefer_vue_component_editor` as a failure. |
 | `pm4-vue-project` / `pm4` / `pm4-vue`, with no classic marker, or a generated plugin package with `resources/js/projects/` | Vue Component Editor is the default (below). |
 | Unclear | Ask once whether this workspace has an installable project plugin / Vue package. If no → classic controls. |
 
-**Every new FORM/DISPLAY screen, and every rewrite/refactor of an existing FORM/DISPLAY, in a Vue/plugin workspace must use the Vue component Editor** (`VueComponentRenderTemplate`) with a thin `contentVue` mount of a registered Vue component. Do not build the main layout from native controls. A dashboard DISPLAY screen may add native `SavedSearchChart` controls beside the Vue mount. Rules, core and legacy control shapes, component availability, and domain fields (uploads, catalog selects, signatures): [vue-component-editor.md](vue-component-editor.md). The Vue control on DISPLAY screens depends on a core change that may not be on every instance; check the palette before building one (same file, DISPLAY prerequisite).
+**Every new FORM/DISPLAY screen, and every rewrite/refactor of an existing FORM/DISPLAY, in a Vue/plugin workspace must use the Vue component Editor** (`VueRenderPreview`, Content Fields) with a thin `templateVue` mount of a globally registered Vue component. Do not build the main layout from native controls. A dashboard DISPLAY screen may add native `SavedSearchChart` controls beside the Vue mount. Rules, control shape, component registration, screens saved with the plugin control, and domain fields (uploads, catalog selects, signatures): [vue-component-editor.md](vue-component-editor.md). The Vue control on DISPLAY screens depends on a core change that may not be on every instance; check the palette before building one (same file, DISPLAY prerequisite).
 
 Put **CSS, calculated properties, and watcher-equivalent logic inside the Vue SFC**. On the screen row send `computed: []`, `watchers: []`, and prefer `custom_css: null` (optional full-height renderer stub only). Domain fields (upload, catalog select, signature): [vue-domain-fields.md](vue-domain-fields.md). Control shape and registration: [vue-component-editor.md](vue-component-editor.md).
 
@@ -95,7 +95,7 @@ A rewrite must keep the original's fields, behavior, calcs, watchers, nested scr
 
 **Preview presets (hard rule).** On every create and every Vue refactor, ship `preview_presets` that cover empty/start, happy path, and each major UI branch. Each preset's `data` is a **JSON string**. See [preview-presets.md](preview-presets.md).
 
-**No hybrids. No silent native fallback.** `page.items` for a Vue FORM/DISPLAY is **only** one `VueComponentRenderTemplate` (plus a thin Submit `FormButton` only when the SFC does not own submit). Never ship `FormInput` / `FormSelectList` / `FormHtmlViewer` / etc. beside or instead of the Vue mount because `validate-screen` warned `prefer_vue_component_editor`, because Figma was unavailable, or because the SFC was not registered yet. If the component key does not exist yet: create/register/build/publish the SFC (or `custom://`) **first**, then create/update the screen. Stop and tell the user if the generated package / Vue Component Editor is missing — do not invent a native layout.
+**No hybrids. No silent native fallback.** `page.items` for a Vue FORM/DISPLAY is **only** one `VueRenderPreview` (plus a thin Submit `FormButton` only when the SFC does not own submit). Never ship `FormInput` / `FormSelectList` / `FormHtmlViewer` / etc. beside or instead of the Vue mount because `validate-screen` warned `prefer_vue_component_editor`, because Figma was unavailable, or because the SFC was not registered yet. If the component does not exist yet: create/register/build/publish the SFC **first**, then create/update the screen. Stop and tell the user if the generated package / Vue Component Editor is missing — do not invent a native layout.
 
 **A Vue "pilot" is one whole screen.** When a refactor proposal pilots Vue, pick one complete, small screen and rewrite all of it with the parity trace ([refactor-parity.md](refactor-parity.md)). A Vue header, banner or shared component placed above native controls is a hybrid and is invalid, even as a trial.
 
@@ -114,8 +114,8 @@ Pass `id` with the proposed `config` when validating an edit, so the tool can te
 When creating or updating FORM/DISPLAY screens through the **ProcessMaker Screens MCP** (`create-screen`, `update-screen`, `validate-screen`) — including as part of building a process — agents **must**:
 
 0. Complete **[Mandatory user gates](#mandatory-user-gates-blocking)** (subprocess scope, then design system via `get-mcp-guidance` + user choice per [design-system.md](design-system.md)).
-1. **Create the Vue SFC first in the generated package you are working in** (created from `package-skeleton`), under its project folder: `resources/js/projects/{camelSlug}/{screenFolder}/{ScreenName}.vue`, with project-shared pieces in `resources/js/projects/{camelSlug}/shared/` and package-wide pieces in `resources/js/projects/shared/` ([layout](vue-component-editor.md#generated-package-components-where-sfcs-live)). `shared` and `components` are literal names — never a folder called `{components}` (zsh `mkdir {components}` keeps the braces). Create `components/` only when a child `.vue` exists. Add `{ name, key }` to that package's `public-screen-components.json`, build (`npm run prod`), and `php artisan vendor:publish --tag={package-name} --force` (or use a valid `custom://` component) **before** calling create/update.
-2. Send `config` with **only** `VueComponentRenderTemplate` (optional thin Submit `FormButton` if the SFC does not own submit). `computed: []`, `watchers: []`.
+1. **Create the Vue SFC first in the generated package you are working in** (created from `package-skeleton`), under its project folder: `resources/js/projects/{camelSlug}/{screenFolder}/{ScreenName}.vue`, with project-shared pieces in `resources/js/projects/{camelSlug}/shared/` and package-wide pieces in `resources/js/projects/shared/` ([layout](vue-component-editor.md#generated-package-components-where-sfcs-live)). `shared` and `components` are literal names — never a folder called `{components}` (zsh `mkdir {components}` keeps the braces). Create `components/` only when a child `.vue` exists. Add `{ name, key }` to that package's `public-screen-components.json`, make sure the entry scripts register it globally ([how](vue-component-editor.md#how-a-component-becomes-available)), build (`npm run prod`), and `php artisan vendor:publish --tag={package-name} --force` **before** calling create/update.
+2. Send `config` with **only** `VueRenderPreview` (optional thin Submit `FormButton` if the SFC does not own submit). `computed: []`, `watchers: []`.
 3. Send `preview_presets` covering the screen's UI cases ([preview-presets.md](preview-presets.md)); `data` values must be JSON strings.
 4. Treat a `prefer_vue_component_editor` **warning** as a **failed screen** unless the user **explicitly** opted into traditional Screen Builder in this turn. The `info` results `native_screen_edit` and `native_small_screen` are not failures (see the table above).
 
@@ -140,6 +140,8 @@ Build with native Screen Builder controls and screen-level `custom_css` / `watch
 | Collection CRUD | [pm4-collection](../pm4-collection/SKILL.md) |
 | Editing Screen Builder or renderer source | [vue2-pm4-patterns](../vue2-pm4-patterns/SKILL.md) |
 | 422 / PMQL / pagination on other endpoints | [pm-api-contracts](../pm-api-contracts/SKILL.md) |
+| Translate labels to another language (installed languages, translatables) | [pm4-translations](../pm4-translations/SKILL.md) |
+| File Manager folders, public files, shareables, or `/api/1.0/files` outside Screen Builder | [pm4-files-manager](../pm4-files-manager/SKILL.md) |
 | Local instance down | [setup-processmaker](../setup-processmaker/SKILL.md) |
 
 ## Before changing anything
@@ -241,7 +243,7 @@ Web Entry, Collections, and Saved Search store their own screen ids; see [asset-
 - [ ] 2. Look up ids: screen, category, child screens, scripts, data sources, collections. Stop if any is missing
 - [ ] 3. Design system: design-system.md (MCP guidance + user choice when custom design skills exist). Refactor/create: inventory first (refactor-parity.md). Process-scoped: subprocess ask, then inventory parent ± children before coding
 - [ ] 3b. FORM/DISPLAY default path: ensure Vue component exists and is registered (vue-component-editor.md); select-options gate then catalogs or Provide Values (vue-domain-fields.md, pm4-collection catalogs.md)
-- [ ] 4. Create/update: POST or draft PUT with VueComponentRenderTemplate mount; computed: [], watchers: []; styles/calcs/script calls in the SFC. Traditional native tree only if the user explicitly asked
+- [ ] 4. Create/update: POST or draft PUT with VueRenderPreview mount; computed: [], watchers: []; styles/calcs/script calls in the SFC. Traditional native tree only if the user explicitly asked
 - [ ] 5. Build preview_presets for empty/start, happy path, and each major UI branch (preview-presets.md); data as JSON strings
 - [ ] 6. PUT /draft then PUT to publish (or MCP create-screen / update-screen) including preview_presets. Prefer validate-screen first when available
 - [ ] 7. Open /designer/screen-builder/{id}/edit: preview renders; switch presets and confirm each case
@@ -253,7 +255,7 @@ Web Entry, Collections, and Saved Search store their own screen ids; see [asset-
 ```
 - [ ] title unique and alpha_spaces; description present; type is one of the four
 - [ ] config has at least one page with name and order
-- [ ] FORM/DISPLAY (default): VueComponentRenderTemplate wired per vue-component-editor.md check; computed/watchers are []
+- [ ] FORM/DISPLAY (default): VueRenderPreview wired per vue-component-editor.md check; computed/watchers are []
 - [ ] preview_presets cover UI cases; each data value is a JSON string (preview-presets.md)
 - [ ] Refactor: refactor-parity.md check complete (process scope: subprocess ask / inventory if applicable)
 - [ ] Traditional opt-in only: every native item cloned from Designer (inspector present, unique uuid)
@@ -266,7 +268,7 @@ Web Entry, Collections, and Saved Search store their own screen ids; see [asset-
 
 ## Minimal example
 
-Default FORM/DISPLAY body: Vue mount ([examples/vue-component-form.json](examples/vue-component-form.json)). Replace `SCREEN_CATEGORY_ID`, the collection id, and the real `{ name, key }` from the catalog.
+Default FORM/DISPLAY body: Vue mount ([examples/vue-component-form.json](examples/vue-component-form.json)). Replace `SCREEN_CATEGORY_ID`, the collection id, and the component tag with one registered in your package.
 
 Empty shell only when you will add the Vue mount next ([examples/form-shell.json](examples/form-shell.json)) — not a finished task screen.
 

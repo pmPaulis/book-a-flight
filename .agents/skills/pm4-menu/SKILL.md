@@ -1,20 +1,21 @@
 ---
 name: pm4-menu
 description: >-
-  Dynamic UI menus and links (package-dynamic-ui): POST empty menu, PUT links.
-  Not dashboards, screens, or BPMN.
+  Dynamic UI menus, links, and TOP-MENU assignment (package-dynamic-ui): POST
+  empty menu, PUT links, home-page TOP-MENU. Not dashboards, screens, or BPMN.
 ---
 
 # PM4 Dynamic UI Menu
 
 A menu is a named, ordered list of links stored by **`package-dynamic-ui`**. The API is `/api/1.0/dynamic-ui/menus` with `auth:api` (Bearer token). Menus are always created **empty**; links are added afterwards with a `PUT`.
 
-References: [examples/](examples/) (`menu-post.json`, `menu-put-links.json`).
+References: [examples/](examples/) (`menu-post.json`, `menu-put-links.json`, `home-page-top-menu.json`).
 
 ## When to use
 
 - Create, read, update, or delete a Dynamic UI menu.
 - Add, edit, reorder, or remove menu links (text, icon, color, URL, new window).
+- Assign or clear **Top Menu** for a user or group (`TOP-MENU` on `home-page`).
 
 ## Not this skill
 
@@ -23,6 +24,7 @@ References: [examples/](examples/) (`menu-post.json`, `menu-put-links.json`).
 | Create a dashboard or set a home page | [pm4-dashboard](../pm4-dashboard/SKILL.md) |
 | Design the screen a link opens | [pm4-screen](../pm4-screen/SKILL.md) |
 | Add or wire a BPMN node | [pm4-process](../pm4-process/SKILL.md) |
+| Migrate PM3 plugin `registerMenu` / `G_TMP_MENU` | [pm3-pm4-menus](../pm3-pm4-menus/SKILL.md) |
 
 ## Before changing anything
 
@@ -53,7 +55,7 @@ Link:
 | `text` | string | Link label. At least one of `text` or `icon` must be set |
 | `icon` | string | Font Awesome name **without** prefix (`search`, `home`) |
 | `colorVariant` | string | `black`, `danger`, `info`, `primary`, `secondary`, `success`, `warning`, `white` |
-| `url` | string | Relative or absolute |
+| `url` | string | Relative (`/cases`, `/designer`) or absolute HTTPS |
 | `openInNewWindow` | boolean | Open in a new window |
 | `id` | string | Frontend-only (`link-{timestamp}-{random}`); the server drops it on sanitize. Not needed from API clients |
 
@@ -76,6 +78,25 @@ Link:
 5. **Persisted per link:** only `text`, `icon`, `url`, `colorVariant`, `openInNewWindow`. Link `id` is discarded; order of the array is the display order.
 6. **Warn before delete.** Deleting a menu also removes its `TOP-MENU` references.
 7. **Do not invent ids.** Use the `id` returned by `POST` for every later call.
+
+## Assign Top Menu (TOP-MENU)
+
+After a menu exists, assign it per **user** or **group** with `POST /api/1.0/dynamic-ui/home-page`:
+
+| Field | Notes |
+|-------|-------|
+| `assignable_id` | User or group id |
+| `assignable_type` | `ProcessMaker\\Models\\User` or `ProcessMaker\\Models\\Group` |
+| `type` | `TOP-MENU` |
+| `option` | **Numeric menu id** (`Menu.id`), not uuid |
+
+`POST` again for the same user/group **replaces** that assignable’s TOP-MENU row (one menu id per assignable). **Several dropdown menus** in the UI usually mean the signed-in user inherits **different TOP-MENU assignments from multiple groups** (plus their user row), merged by `TopMenu` — not multiple `POST`s with different `option` values for the same assignable.
+
+Read: `GET /api/1.0/dynamic-ui/home-page?assignable_id=…&assignable_type=…&type=TOP-MENU`.
+
+Clear (core default): `DELETE` with the **same** query string including **`type=TOP-MENU`**. Omitting `type` can return `204` without deleting the TOP-MENU row.
+
+Example: [examples/home-page-top-menu.json](examples/home-page-top-menu.json). PM3 plugin menu migration inventory: [pm3-pm4-menus](../pm3-pm4-menus/SKILL.md).
 
 ## Workflow
 

@@ -30,11 +30,11 @@ A screen with `config: []` is also wrong: the builder toolbar loads but there is
 
 ### A. Vue Component Editor (default for FORM/DISPLAY)
 
-POST (or draft PUT) a page whose `items` contain **only** one `VueComponentRenderTemplate` mounting a registered Vue SFC (optional thin Submit `FormButton` if the SFC does not own submit). Styles, calcs, and script/connector calls live **in the SFC**; send `computed: []`, `watchers: []`, and `preview_presets` for the screen's UI cases ([preview-presets.md](preview-presets.md)). See [vue-component-editor.md](vue-component-editor.md), [vue-domain-fields.md](vue-domain-fields.md), and [examples/vue-component-form.json](examples/vue-component-form.json).
+POST (or draft PUT) a page whose `items` contain **only** one `VueRenderPreview` mounting a registered Vue SFC (optional thin Submit `FormButton` if the SFC does not own submit). Styles, calcs, and script/connector calls live **in the SFC**; send `computed: []`, `watchers: []`, and `preview_presets` for the screen's UI cases ([preview-presets.md](preview-presets.md)). See [vue-component-editor.md](vue-component-editor.md), [vue-domain-fields.md](vue-domain-fields.md), and [examples/vue-component-form.json](examples/vue-component-form.json).
 
 **Screens MCP:** create/register the Vue SFC before `create-screen` / `update-screen`. Native control trees are allowed only when the user explicitly opts into traditional Screen Builder ([SKILL.md](SKILL.md#processmaker-screens-mcp-hard-rule)).
 
-Register/build/publish new `@/…` components (or create a valid `custom://`) **before** create/update. Prefer `validate-screen` when available. A soft warning such as `prefer_vue_component_editor` on a native layout is **not** permission to ship that native layout or a hybrid (Vue mount + `FormInput`/`FormSelectList`/`FormHtmlViewer` siblings).
+Register (catalog and global name), build, and publish new components **before** create/update. Prefer `validate-screen` when available. A soft warning such as `prefer_vue_component_editor` on a native layout is **not** permission to ship that native layout or a hybrid (Vue mount + `FormInput`/`FormSelectList`/`FormHtmlViewer` siblings).
 
 FORM task completion: prefer `:submit="submit"` / `this.submit()` from the Vue SFC. A thin native Submit `FormButton` is OK only when the component does not own submit. Do not invent fields; match the user's data contract. Completion by type: [Completion by screen type](#completion-by-screen-type).
 

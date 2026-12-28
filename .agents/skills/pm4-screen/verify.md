@@ -16,7 +16,7 @@ Run after every screen change. The static checks only read the API. The builder 
 ### Config
 
 - At least one page, each with `name`, `order`, and `items`
-- Every item has `uuid` (unique across the screen), `component`, `editor-component`, `editor-control`, `config`, and an `inspector`. A native control's `inspector` is non-empty; core `VueRenderPreview` and legacy `VueComponentRenderTemplate` mounts use `"inspector": []`
+- Every item has `uuid` (unique across the screen), `component`, `editor-component`, `editor-control`, `config`, and an `inspector`. A native control's `inspector` is non-empty; `VueRenderPreview` and existing `VueComponentRenderTemplate` mounts use `"inspector": []`
 - FORM/DISPLAY (default path): Vue mount checks in [vue-component-editor.md](vue-component-editor.md#check) pass; `computed` / `watchers` are `[]`; styles/calcs/script calls live in the SFC ([vue-domain-fields.md](vue-domain-fields.md)). Rewrites also pass [refactor-parity.md](refactor-parity.md#check). Traditional native trees only when the user explicitly opted in
 - Containers walked recursively: `FormMultiColumn` columns, `FormLoop` items ([config-schema.md](config-schema.md#containers))
 - Page Navigation buttons point at an existing page index (`eventData`)
@@ -79,8 +79,8 @@ Open `/designer/screen-builder/{id}/edit`:
 | CSS `@media` rule never applies | It matches the screen container width, not the window |
 | Create from template returns 500 | `templateOptions` sent as an array; delete the orphan screen it left |
 | Duplicate `uuid`s after applying a template | Apply keeps item uuids; regenerate them |
-| Vue template renders as an unknown tag | The tag is not globally registered or declared from an available definition in `handlerVue.components`; `config.components` works only with the generated package control |
-| Vue handler lifecycle code never runs | Core `VueRenderPreview` discards lifecycle hooks and `mixins`; use the component itself, or initialize transient data from `handlerVue.data()` with `getData()` |
+| Vue template renders as an unknown tag | The tag is not registered globally under that name ([registration](vue-component-editor.md#how-a-component-becomes-available)); `VueRenderPreview` ignores `config.components` |
+| Vue handler lifecycle code never runs | `VueRenderPreview` discards lifecycle hooks and `mixins`; use the component itself, or initialize transient data from `handlerVue.data()` with `getData()` |
 | Preview shows broken image / Console `404` on `/public-files/...` | Media missing on this instance's Public Files request, or absolute tenant URL was rewritten to root-relative. Seed Public Files (`data_name` = basename) or restore the original absolute URL ([refactor-parity.md](refactor-parity.md#static-assets-public-files-and-images)) |
 | Vite build treats `/public-files/...gif` as a module / huge bundle | Literal `src="/public-files/..."` was parsed as an asset import; bind the URL in `data` and use `:src` |
 | Process refactor touched interstitial / Public Files / Collection signal screens | Subprocess walk did not exclude system processes (`categories.is_system`, `package_key`) or system screens (`key`, system category) — revert and scope customer assets only ([refactor-parity.md](refactor-parity.md#exclude-system-processes-and-screens-hard-rule)) |

@@ -123,7 +123,7 @@ Present only when the package is installed **on the instance that edits and rend
 | `package-collections` | none new | | Supplies data for the core Collection controls and for `collection` Select Lists, and exports the collections they use |
 | `package-versions` | none new | all | Replaces Save with Publish / draft buttons in Screen Builder |
 | `package-vocabularies` | none new | all | Adds a vocabulary validator to the preview |
-| Package generated from `package-skeleton` | `VueComponentRenderTemplate` (Vue component Editor) | FORM, DISPLAY | `contentVue` / `handlerVue` / `config.components` shape; do not mix it with core `VueRenderPreview`. See [vue-component-editor.md](vue-component-editor.md#generated-package-components-where-sfcs-live) |
+| Package generated from `package-skeleton` | `VueComponentRenderTemplate` | FORM, DISPLAY | Screens already saved with it only; new screens use `VueRenderPreview`. See [vue-component-editor.md](vue-component-editor.md#screens-saved-with-the-plugin-control) |
 
 `package-pm-blocks` and `package-decision-engine` add no screen controls. `package-data-sources` adds no control; it powers `dataConnector` Select Lists and data source watchers ([watchers.md](watchers.md)).
 
