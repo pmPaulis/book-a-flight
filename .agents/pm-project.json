@@ -3,6 +3,6 @@
     "profile": "pm4-classic",
     "mcp_studio": "https://tenant-1.ci-ef28357a3a.engk8s.processmaker.net/mcp/mcp-studio",
     "skills_lock": "pm-skills-lock.json",
-    "designer_project_id": 71,
-    "designer_project_title": "Book a Hotel"
+    "designer_project_id": 72,
+    "designer_project_title": "Schedule Time Off"
 }

@@ -1,0 +1,101 @@
+title: schedule-time-off-review
+description: 'Manager reviews a time off request and approves or rejects it.'
+type: FORM
+screen_category_id: '1'
+config:
+  -
+    name: 'Review Time Off'
+    order: 1
+    items:
+      -
+        uuid: 2316cd9b-565b-403e-b486-6039c189534a
+        label: 'Rich Text'
+        config:
+          icon: 'fas fa-code'
+          name: reviewSummary
+          content: '<h3>Review time off request</h3><p><strong>Start date:</strong> {{startDate}}</p><p><strong>End date:</strong> {{endDate}}</p><p><strong>Type:</strong> {{ptoType}}</p><p><strong>Reason:</strong> {{reason}}</p>'
+          renderVarHtml: false
+        component: FormHtmlViewer
+        inspector: []
+        editor-control: FormHtmlEditor
+        editor-component: FormHtmlEditor
+      -
+        uuid: ba081ec9-e4ef-45a0-b4fc-06903f2156dd
+        label: 'Select List'
+        config:
+          icon: 'fas fa-caret-square-down'
+          name: decision
+          label: Decision
+          helper: 'Approve or reject this request'
+          options:
+            renderAs: dropdown
+            dataSource: provideData
+            optionsList:
+              -
+                value: approved
+                content: Approved
+              -
+                value: rejected
+                content: Rejected
+            allowMultiSelect: false
+            valueTypeReturned: single
+          readonly: false
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+          placeholder: 'Select a decision'
+        component: FormSelectList
+        inspector: []
+        editor-control: FormSelectList
+        editor-component: FormSelectList
+      -
+        uuid: db697946-18d0-4a5e-99d2-13bc0a050c9c
+        label: Textarea
+        config:
+          icon: 'fas fa-paragraph'
+          name: reviewComments
+          rows: 3
+          label: Comments
+          helper: 'Optional note for the employee'
+          readonly: false
+          richtext: false
+          validation: []
+        component: FormTextArea
+        inspector: []
+        editor-control: FormTextArea
+        editor-component: FormTextArea
+      -
+        uuid: a71f2bab-08a8-4948-9ec4-6288bb9065b9
+        label: 'Submit Button'
+        config:
+          icon: 'fas fa-share-square'
+          name: null
+          event: submit
+          label: 'Submit decision'
+          handler: null
+          loading: false
+          tooltip: []
+          variant: primary
+          fieldValue: null
+          loadingLabel: Loading...
+          defaultSubmit: true
+          handlerSecurityEnabled: true
+        component: FormButton
+        inspector: []
+        editor-control: FormSubmit
+        editor-component: FormButton
+computed: []
+watchers: []
+custom_css: null
+preview_presets:
+  -
+    title: 'Pending review'
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays"}'
+  -
+    title: Approved
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays","decision":"approved","reviewComments":"Enjoy!"}'
+  -
+    title: Rejected
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays","decision":"rejected","reviewComments":"Team deadline, please move the dates."}'

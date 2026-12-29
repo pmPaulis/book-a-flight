@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:pm="http://processmaker.com/BPMN/2.0/Schema.xsd" id="Definitions_ScheduleTimeOff" targetNamespace="http://bpmn.io/schema/bpmn" exporter="ProcessMaker Modeler" exporterVersion="1.0" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0">
+  <bpmn:process id="ScheduleTimeOffProcess" name="Schedule Time Off" isExecutable="true">
+    <bpmn:startEvent id="node_1" name="Employee starts request" pm:color="#2E7D32">
+      <bpmn:outgoing>node_1-node_2</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="node_2" name="Request time off" pm:screenRef="${screen:schedule-time-off-request}" pm:assignment="requester" pm:allowReassignment="false" pm:assignmentLock="false" pm:allowInterstitial="false" pm:color="#1976D2">
+      <bpmn:incoming>node_1-node_2</bpmn:incoming>
+      <bpmn:outgoing>node_2-node_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="node_3" name="Review time off request" pm:screenRef="${screen:schedule-time-off-review}" pm:assignment="user_group" pm:assignedGroups="39" pm:allowReassignment="true" pm:assignmentLock="false" pm:allowInterstitial="false" pm:color="#1976D2">
+      <bpmn:incoming>node_2-node_3</bpmn:incoming>
+      <bpmn:outgoing>node_3-node_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="node_4" name="Approved?" default="node_4-node_6" pm:color="#C62828">
+      <bpmn:incoming>node_3-node_4</bpmn:incoming>
+      <bpmn:outgoing>node_4-node_5</bpmn:outgoing>
+      <bpmn:outgoing>node_4-node_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="node_5" name="Email approval" implementation="connector-send-email/processmaker-communication-email-send" pm:config="{&quot;emailServer&quot;:&quot;&quot;,&quot;type&quot;:&quot;text&quot;,&quot;subject&quot;:&quot;Time off request approved&quot;,&quot;textBody&quot;:&quot;Your time off request from {{startDate}} to {{endDate}} was approved.\n\nType: {{ptoType}}\nReason: {{reason}}\nManager comments: {{reviewComments}}&quot;,&quot;screenRef&quot;:null,&quot;toRecipients&quot;:[{&quot;type&quot;:&quot;requester&quot;}],&quot;ccRecipients&quot;:[],&quot;bccRecipients&quot;:[],&quot;attachments&quot;:[]}" pm:color="#EF6C00">
+      <bpmn:incoming>node_4-node_5</bpmn:incoming>
+      <bpmn:outgoing>node_5-node_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="node_6" name="Email rejection" implementation="connector-send-email/processmaker-communication-email-send" pm:config="{&quot;emailServer&quot;:&quot;&quot;,&quot;type&quot;:&quot;text&quot;,&quot;subject&quot;:&quot;Time off request rejected&quot;,&quot;textBody&quot;:&quot;Your time off request from {{startDate}} to {{endDate}} was rejected.\n\nType: {{ptoType}}\nReason: {{reason}}\nManager comments: {{reviewComments}}&quot;,&quot;screenRef&quot;:null,&quot;toRecipients&quot;:[{&quot;type&quot;:&quot;requester&quot;}],&quot;ccRecipients&quot;:[],&quot;bccRecipients&quot;:[],&quot;attachments&quot;:[]}" pm:color="#EF6C00">
+      <bpmn:incoming>node_4-node_6</bpmn:incoming>
+      <bpmn:outgoing>node_6-node_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:manualTask id="node_7" name="View decision summary" pm:screenRef="${screen:schedule-time-off-summary}" pm:assignment="requester" pm:allowReassignment="false" pm:assignmentLock="false" pm:allowInterstitial="false" pm:color="#3949AB">
+      <bpmn:incoming>node_5-node_7</bpmn:incoming>
+      <bpmn:incoming>node_6-node_7</bpmn:incoming>
+      <bpmn:outgoing>node_7-node_8</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="node_8" name="Request closed" pm:color="#C62828">
+      <bpmn:incoming>node_7-node_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="node_1-node_2" sourceRef="node_1" targetRef="node_2" pm:color="#2E7D32"/>
+    <bpmn:sequenceFlow id="node_2-node_3" sourceRef="node_2" targetRef="node_3" pm:color="#1976D2"/>
+    <bpmn:sequenceFlow id="node_3-node_4" sourceRef="node_3" targetRef="node_4" pm:color="#1976D2"/>
+    <bpmn:sequenceFlow id="node_4-node_5" name="Approved" sourceRef="node_4" targetRef="node_5" pm:color="#C62828">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">decision == "approved"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="node_4-node_6" name="Rejected" sourceRef="node_4" targetRef="node_6" pm:color="#C62828"/>
+    <bpmn:sequenceFlow id="node_5-node_7" sourceRef="node_5" targetRef="node_7" pm:color="#EF6C00"/>
+    <bpmn:sequenceFlow id="node_6-node_7" sourceRef="node_6" targetRef="node_7" pm:color="#EF6C00"/>
+    <bpmn:sequenceFlow id="node_7-node_8" sourceRef="node_7" targetRef="node_8" pm:color="#3949AB"/>
+  </bpmn:process>
+  
+<bpmndi:BPMNDiagram id="BeautifyDiagram"><bpmndi:BPMNPlane id="BeautifyPlane" bpmnElement="ScheduleTimeOffProcess"><bpmndi:BPMNShape id="node_1_di" bpmnElement="node_1" bioc:fill="#C8E6C9" bioc:stroke="#2E7D32" color:background-color="#C8E6C9" color:border-color="#2E7D32">
+        
+      <dc:Bounds x="78.5" y="54.33333333333333" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="16" y="95.33333333333333" width="161" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_2_di" bpmnElement="node_2" bioc:fill="#E3F2FD" bioc:stroke="#1976D2" color:background-color="#E3F2FD" color:border-color="#1976D2">
+        
+      <dc:Bounds x="217" y="32.33333333333333" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_3_di" bpmnElement="node_3" bioc:fill="#E3F2FD" bioc:stroke="#1976D2" color:background-color="#E3F2FD" color:border-color="#1976D2">
+        
+      <dc:Bounds x="407" y="32.33333333333333" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_4_di" bpmnElement="node_4" isMarkerVisible="true" bioc:fill="#FFCDD2" bioc:stroke="#C62828" color:background-color="#FFCDD2" color:border-color="#C62828">
+        
+      <dc:Bounds x="603.5" y="47.33333333333333" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="597" y="102.33333333333333" width="63" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_5_di" bpmnElement="node_5" bioc:fill="#FFF3E0" bioc:stroke="#EF6C00" color:background-color="#FFF3E0" color:border-color="#EF6C00">
+        
+      <dc:Bounds x="796" y="24" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_6_di" bpmnElement="node_6" bioc:fill="#FFF3E0" bioc:stroke="#EF6C00" color:background-color="#FFF3E0" color:border-color="#EF6C00">
+        
+      <dc:Bounds x="796" y="128" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_7_di" bpmnElement="node_7" bioc:fill="#E8EAF6" bioc:stroke="#3949AB" color:background-color="#E8EAF6" color:border-color="#3949AB">
+        
+      <dc:Bounds x="986" y="32.33333333333333" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="node_8_di" bpmnElement="node_8" bioc:fill="#FFEBEE" bioc:stroke="#C62828" color:background-color="#FFEBEE" color:border-color="#C62828">
+        
+      <dc:Bounds x="1207" y="54.33333333333333" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1176" y="95.33333333333333" width="98" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="node_1-node_2_di" bpmnElement="node_1-node_2" bioc:stroke="#2E7D32" color:border-color="#2E7D32">
+        
+        
+      <di:waypoint x="114.5" y="72.33333333333333"/><di:waypoint x="217" y="72.33333333333333"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_2-node_3_di" bpmnElement="node_2-node_3" bioc:stroke="#1976D2" color:border-color="#1976D2">
+        
+        
+      <di:waypoint x="367" y="72.33333333333333"/><di:waypoint x="407" y="72.33333333333333"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_3-node_4_di" bpmnElement="node_3-node_4" bioc:stroke="#1976D2" color:border-color="#1976D2">
+        
+        
+      <di:waypoint x="557" y="72.33333333333333"/><di:waypoint x="603.5" y="72.33333333333333"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_4-node_5_di" bpmnElement="node_4-node_5" bioc:stroke="#C62828" color:border-color="#C62828">
+        
+        
+        
+      <di:waypoint x="653.5" y="72.33333333333333"/><di:waypoint x="665.5" y="72.33333333333333"/><di:waypoint x="665.5" y="64"/><di:waypoint x="796" y="64"/><bpmndi:BPMNLabel><dc:Bounds x="671.5" y="60.16666666666666" width="56" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_4-node_6_di" bpmnElement="node_4-node_6" bioc:stroke="#C62828" color:border-color="#C62828">
+        
+        
+        
+      <di:waypoint x="653.5" y="72.33333333333333"/><di:waypoint x="784" y="72.33333333333333"/><di:waypoint x="784" y="168"/><di:waypoint x="796" y="168"/><bpmndi:BPMNLabel><dc:Bounds x="690.75" y="78.33333333333333" width="56" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_5-node_7_di" bpmnElement="node_5-node_7" bioc:stroke="#EF6C00" color:border-color="#EF6C00">
+        
+        
+        
+      <di:waypoint x="946" y="64"/><di:waypoint x="958" y="64"/><di:waypoint x="958" y="72.33333333333333"/><di:waypoint x="986" y="72.33333333333333"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_6-node_7_di" bpmnElement="node_6-node_7" bioc:stroke="#EF6C00" color:border-color="#EF6C00">
+        
+        
+        
+      <di:waypoint x="946" y="168"/><di:waypoint x="958" y="168"/><di:waypoint x="958" y="72.33333333333333"/><di:waypoint x="986" y="72.33333333333333"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="node_7-node_8_di" bpmnElement="node_7-node_8" bioc:stroke="#3949AB" color:border-color="#3949AB">
+        
+        
+      <di:waypoint x="1136" y="72.33333333333333"/><di:waypoint x="1207" y="72.33333333333333"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

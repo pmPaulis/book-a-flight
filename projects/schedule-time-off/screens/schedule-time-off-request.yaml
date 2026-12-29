@@ -1,0 +1,145 @@
+title: schedule-time-off-request
+description: 'Employee submits a time off request.'
+type: FORM
+screen_category_id: '1'
+config:
+  -
+    name: 'Request Time Off'
+    order: 1
+    items:
+      -
+        uuid: b082c2fe-15c6-4ff3-ac4e-0c36b159b368
+        label: 'Rich Text'
+        config:
+          icon: 'fas fa-code'
+          name: requestIntro
+          content: '<h3>Request time off</h3><p>Choose your dates, the type of leave, and a short reason for your manager.</p>'
+          renderVarHtml: false
+        component: FormHtmlViewer
+        inspector: []
+        editor-control: FormHtmlEditor
+        editor-component: FormHtmlEditor
+      -
+        uuid: 8b9f3df2-343f-4f43-b70a-1b3a0544ee35
+        label: 'Date Picker'
+        config:
+          icon: 'far fa-calendar-alt'
+          name: startDate
+          label: 'Start date'
+          helper: 'First day of your time off'
+          readonly: false
+          dataFormat: date
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+        component: FormDatePicker
+        inspector: []
+        editor-control: FormDatePicker
+        editor-component: FormDatePicker
+      -
+        uuid: 649924f4-1cfb-46cd-9a55-637b9399aee6
+        label: 'Date Picker'
+        config:
+          icon: 'far fa-calendar-alt'
+          name: endDate
+          label: 'End date'
+          helper: 'Last day of your time off'
+          readonly: false
+          dataFormat: date
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+        component: FormDatePicker
+        inspector: []
+        editor-control: FormDatePicker
+        editor-component: FormDatePicker
+      -
+        uuid: 33364f85-da3c-47da-a320-d4e006bf77f3
+        label: 'Select List'
+        config:
+          name: ptoType
+          label: 'Time off type'
+          helper: 'Choose a type from the catalog'
+          options:
+            key: value
+            value: content
+            dataName: response
+            renderAs: dropdown
+            dataSource: collection
+            allowMultiSelect: false
+            collectionOptions:
+              collectionId: 49
+              labelField: data.label
+              valueField: data.code
+              pmql: 'data.active = true'
+              isDependent: false
+              dependentField: ''
+            valueTypeReturned: single
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+          placeholder: 'Select a type'
+          readonly: false
+        component: FormSelectList
+        inspector: []
+        editor-control: FormSelectList
+        editor-component: FormSelectList
+      -
+        uuid: bc1ea7b8-c6ef-4033-83e5-f409a7adbe3b
+        label: Textarea
+        config:
+          icon: 'fas fa-paragraph'
+          name: reason
+          rows: 4
+          label: Reason
+          helper: 'Short explanation for your manager'
+          readonly: false
+          richtext: false
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+        component: FormTextArea
+        inspector: []
+        editor-control: FormTextArea
+        editor-component: FormTextArea
+      -
+        uuid: f4a0316e-ac61-4c9c-b6f3-667b583203c9
+        label: 'Submit Button'
+        config:
+          icon: 'fas fa-share-square'
+          name: null
+          event: submit
+          label: 'Submit request'
+          handler: null
+          loading: false
+          tooltip: []
+          variant: primary
+          fieldValue: null
+          loadingLabel: Loading...
+          defaultSubmit: true
+          handlerSecurityEnabled: true
+        component: FormButton
+        inspector: []
+        editor-control: FormSubmit
+        editor-component: FormButton
+computed: []
+watchers: []
+custom_css: null
+preview_presets:
+  -
+    title: 'Empty / start'
+    data: '{}'
+  -
+    title: 'Happy path'
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays"}'
+  -
+    title: 'Sick leave'
+    data: '{"startDate":"2026-12-08","endDate":"2026-12-09","ptoType":"SICK","reason":"Recovering from illness"}'

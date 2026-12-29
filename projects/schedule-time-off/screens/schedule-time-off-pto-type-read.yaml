@@ -1,0 +1,31 @@
+title: schedule-time-off-pto-type-read
+description: 'View a time off type catalog record.'
+type: DISPLAY
+screen_category_id: '1'
+config:
+  -
+    name: 'View PTO Type'
+    order: 1
+    items:
+      -
+        uuid: e7a644ac-37b7-4ed8-adb7-c104cc18e82b
+        label: 'Rich Text'
+        config:
+          icon: 'fas fa-code'
+          name: ptoTypeView
+          content: '<h3>{{label}}</h3><p><strong>Code:</strong> {{code}}</p><p><strong>Active:</strong> {{active}}</p><p><strong>Sort order:</strong> {{sort_order}}</p>'
+          renderVarHtml: false
+        component: FormHtmlViewer
+        inspector: []
+        editor-control: FormHtmlEditor
+        editor-component: FormHtmlEditor
+computed: []
+watchers: []
+custom_css: null
+preview_presets:
+  -
+    title: 'Empty / start'
+    data: '{}'
+  -
+    title: 'Happy path'
+    data: '{"code":"VACATION","label":"Vacation","sort_order":10,"active":true}'

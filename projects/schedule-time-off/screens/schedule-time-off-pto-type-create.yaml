@@ -1,0 +1,185 @@
+title: schedule-time-off-pto-type-create
+description: 'Create a time off type catalog record.'
+type: FORM
+screen_category_id: '1'
+config:
+  -
+    name: 'Create PTO Type'
+    order: 1
+    items:
+      -
+        uuid: 3f6612c9-610d-49f1-a82f-811634b353dd
+        label: 'Line Input'
+        config:
+          icon: 'far fa-square'
+          name: code
+          type: text
+          label: Code
+          dataFormat: string
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+          defaultValue:
+            mode: basic
+            value: ''
+          conditionalHide: 'false'
+          helper: 'Stable value used by the request and process'
+          placeholder: VACATION
+          readonly: false
+        component: FormInput
+        inspector:
+          -
+            type: FormInput
+            field: name
+            config:
+              name: 'Variable Name'
+              label: 'Variable Name'
+              helper: 'A variable name to reference this field''s value.'
+              validation: 'dot_notation|required'
+          -
+            type: FormInput
+            field: label
+            config:
+              label: Label
+              helper: 'The label describes the field''s name'
+          -
+            type: FormInput
+            field: conditionalHide
+            config:
+              label: 'Visibility Rule'
+              helper: 'This control is hidden until this expression is true'
+        editor-control: FormInput
+        editor-component: FormInput
+      -
+        uuid: a0f6458a-25ed-4b48-9682-2d03e9f1f0d4
+        label: 'Line Input'
+        config:
+          icon: 'far fa-square'
+          name: label
+          type: text
+          label: Label
+          dataFormat: string
+          validation:
+            -
+              value: required
+              content: Required
+              helper: 'Checks if the length of the String representation of the value is >'
+          defaultValue:
+            mode: basic
+            value: ''
+          conditionalHide: 'false'
+          helper: 'Name shown in the time off type list'
+          placeholder: Vacation
+          readonly: false
+        component: FormInput
+        inspector:
+          -
+            type: FormInput
+            field: name
+            config:
+              name: 'Variable Name'
+              label: 'Variable Name'
+              helper: 'A variable name to reference this field''s value.'
+              validation: 'dot_notation|required'
+          -
+            type: FormInput
+            field: label
+            config:
+              label: Label
+              helper: 'The label describes the field''s name'
+          -
+            type: FormInput
+            field: conditionalHide
+            config:
+              label: 'Visibility Rule'
+              helper: 'This control is hidden until this expression is true'
+        editor-control: FormInput
+        editor-component: FormInput
+      -
+        uuid: e66f4590-b25a-44bf-8b52-e63ab7ab6598
+        label: 'Line Input'
+        config:
+          icon: 'far fa-square'
+          name: sort_order
+          type: text
+          label: 'Sort order'
+          dataFormat: int
+          validation: []
+          defaultValue:
+            mode: basic
+            value: ''
+          conditionalHide: 'false'
+          helper: 'Lower numbers appear first'
+          placeholder: 10
+          readonly: false
+        component: FormInput
+        inspector:
+          -
+            type: FormInput
+            field: name
+            config:
+              name: 'Variable Name'
+              label: 'Variable Name'
+              helper: 'A variable name to reference this field''s value.'
+              validation: 'dot_notation|required'
+          -
+            type: FormInput
+            field: label
+            config:
+              label: Label
+              helper: 'The label describes the field''s name'
+          -
+            type: FormInput
+            field: conditionalHide
+            config:
+              label: 'Visibility Rule'
+              helper: 'This control is hidden until this expression is true'
+        editor-control: FormInput
+        editor-component: FormInput
+      -
+        label: Checkbox
+        config:
+          icon: 'fas fa-check-square'
+          name: active
+          label: Active
+          toggle: false
+          readonly: false
+          validation: []
+          initiallyChecked: true
+        component: FormCheckbox
+        inspector: []
+        editor-control: FormCheckbox
+        editor-component: FormCheckbox
+        uuid: 7a050fe1-0414-4359-abf6-60ec2708c0ef
+      -
+        uuid: cf57562d-eac0-4663-a425-761052dd61cf
+        label: 'Submit Button'
+        config:
+          icon: 'fas fa-share-square'
+          name: null
+          event: submit
+          label: 'Save type'
+          handler: null
+          loading: false
+          tooltip: []
+          variant: primary
+          fieldValue: null
+          loadingLabel: Loading...
+          defaultSubmit: true
+          handlerSecurityEnabled: true
+        component: FormButton
+        inspector: []
+        editor-control: FormSubmit
+        editor-component: FormButton
+computed: []
+watchers: []
+custom_css: null
+preview_presets:
+  -
+    title: 'Empty / start'
+    data: '{}'
+  -
+    title: 'Happy path'
+    data: '{"code":"VACATION","label":"Vacation","sort_order":10,"active":true}'

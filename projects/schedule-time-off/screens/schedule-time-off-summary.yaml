@@ -1,0 +1,34 @@
+title: schedule-time-off-summary
+description: 'Shows the employee the manager decision on a time off request.'
+type: DISPLAY
+screen_category_id: '1'
+config:
+  -
+    name: 'Time Off Summary'
+    order: 1
+    items:
+      -
+        uuid: f93aabf5-5559-4b58-84b0-e6b6a9f13ad6
+        label: 'Rich Text'
+        config:
+          icon: 'fas fa-code'
+          name: outcomeSummary
+          content: '<h3>Time off request {{decision}}</h3><p><strong>Start date:</strong> {{startDate}}</p><p><strong>End date:</strong> {{endDate}}</p><p><strong>Type:</strong> {{ptoType}}</p><p><strong>Reason:</strong> {{reason}}</p><p><strong>Manager comments:</strong> {{reviewComments}}</p>'
+          renderVarHtml: false
+        component: FormHtmlViewer
+        inspector: []
+        editor-control: FormHtmlEditor
+        editor-component: FormHtmlEditor
+computed: []
+watchers: []
+custom_css: null
+preview_presets:
+  -
+    title: 'Empty / start'
+    data: '{}'
+  -
+    title: Approved
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays","decision":"approved","reviewComments":"Enjoy!"}'
+  -
+    title: Rejected
+    data: '{"startDate":"2026-12-21","endDate":"2026-12-31","ptoType":"VACATION","reason":"Family holidays","decision":"rejected","reviewComments":"Team deadline, please move the dates."}'
